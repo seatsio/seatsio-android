@@ -4,7 +4,7 @@ plugins {
 
 apply plugin: 'com.android.library'
 group = 'io.seats'
-version = '16.7.0'
+version = '16.8.0'
 
 android {
     compileSdkVersion 36
