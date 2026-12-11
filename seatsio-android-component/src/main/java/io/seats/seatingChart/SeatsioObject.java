@@ -20,6 +20,15 @@ public class SeatsioObject {
     public Boolean accessible;
     public Boolean companionSeat;
     public Boolean restrictedView;
+    public Boolean plusSize;
+    public Boolean liftUpArmrests;
+    public Boolean semiAmbulatorySeat;
+    public Boolean hearingImpaired;
+    public Boolean signLanguageInterpretation;
+    public Boolean cartServices;
+    public Boolean vertigo;
+    public Boolean limitedLegroom;
+    public Boolean aisleSeat;
     public WheelchairSpaceType wheelchairSpaceType;
     public Boolean disabledBySocialDistancingRules;
     public String selectedTicketType;
