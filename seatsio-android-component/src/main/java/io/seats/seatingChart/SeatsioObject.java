@@ -12,6 +12,7 @@ public class SeatsioObject {
     public String label;
     public Labels labels;
     public Price pricing;
+    public PriceModifier priceModifier;
     public String status;
     public Boolean forSale;
     public Boolean selectable;
@@ -30,20 +31,29 @@ public class SeatsioObject {
     public Boolean limitedLegroom;
     public Boolean aisleSeat;
     public WheelchairSpaceType wheelchairSpaceType;
+    public String viewFromSeatUrl;
     public Boolean disabledBySocialDistancingRules;
     public String selectedTicketType;
     public String objectType;
     public Map<String, Object> extraData;
+    public Map<String, Object> dataPerEvent;
     public SeatParent parent;
     public String displayObjectType;
     public String resaleListingId;
     public String floor;
+    public String entrance;
+    public String zone;
+    public Integer seasonStatusOverriddenQuantity;
 
     public Integer capacity;
     public Integer numBooked;
     public Integer numFree;
     public Integer numSelected;
     public Map<String, Integer> selectionPerTicketType;
+    public String areaType;
+    public Boolean labelShown;
+
+    public String tableType;
 
     public Category sectionCategory;
     public Integer numberOfSelectableObjects;
