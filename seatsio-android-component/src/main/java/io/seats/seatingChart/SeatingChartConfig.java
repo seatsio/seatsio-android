@@ -46,12 +46,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public ObjectTooltip objectTooltip;
 
     @Expose
-    public ThemePreset themePreset;
-
-    @Expose
-    public ThemeColors themeColors;
-
-    @Expose
     public String priceLevelsTooltipMessage;
 
     @Expose
@@ -284,16 +278,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setObjectTooltip(ObjectTooltip objectTooltip) {
         this.objectTooltip = objectTooltip;
-        return this;
-    }
-
-    public SeatingChartConfig setThemePreset(ThemePreset themePreset) {
-        this.themePreset = themePreset;
-        return this;
-    }
-
-    public SeatingChartConfig setThemeColors(ThemeColors themeColors) {
-        this.themeColors = themeColors;
         return this;
     }
 
