@@ -96,12 +96,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public List<SelectionValidator> selectionValidators;
 
     @Expose
-    public List<Category> categories;
-
-    @Expose
-    public Map<String, String> objectCategories;
-
-    @Expose
     public SeatingChartMode mode;
 
     @Expose
@@ -386,16 +380,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setSelectionValidators(SelectionValidator... selectionValidators) {
         this.selectionValidators = asList(selectionValidators);
-        return this;
-    }
-
-    public SeatingChartConfig setCategories(Category... categories) {
-        this.categories = asList(categories);
-        return this;
-    }
-
-    public SeatingChartConfig setObjectCategories(Map<String, String> objectCategories) {
-        this.objectCategories = objectCategories;
         return this;
     }
 
