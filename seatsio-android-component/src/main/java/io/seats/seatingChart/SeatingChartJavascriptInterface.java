@@ -122,12 +122,6 @@ public class SeatingChartJavascriptInterface extends SeatsioJavascriptInterface<
         return config.sectionColor.apply(GSON.fromJson(section, Section.class), defaultColor, GSON.fromJson(extraConfig, Map.class));
     }
 
-    /** @noinspection unchecked*/
-    @JavascriptInterface
-    public Boolean canGASelectionBeIncreased(String object, boolean defaultValue, String extraConfig, String ticketType) {
-        return config.canGASelectionBeIncreased.apply(toSeatsObject(object), defaultValue, GSON.fromJson(extraConfig, Map.class), GSON.fromJson(ticketType, TicketTypePricing.class));
-    }
-
     @JavascriptInterface
     public void onPlacesPrompt(String params) {
         config.onPlacesPrompt.accept(

@@ -17,7 +17,6 @@ import java.util.function.Consumer;
 
 import io.seats.CommonConfig;
 import io.seats.utils.Function3;
-import io.seats.utils.Function4;
 
 public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, SeatingChartView> {
 
@@ -124,8 +123,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     @Expose
     public ObjectPopover objectPopover;
-
-    public Function4<SeatsioObject, Boolean, Map<String, ?>, TicketTypePricing, Boolean> canGASelectionBeIncreased;
 
     public String isObjectVisibleJavaScriptFunction;
     public String objectLabelJavaScriptFunction;
@@ -392,11 +389,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
         return this;
     }
 
-    public SeatingChartConfig setCanGASelectionBeIncreased(Function4<SeatsioObject, Boolean, Map<String, ?>, TicketTypePricing, Boolean> canGASelectionBeIncreased) {
-        this.canGASelectionBeIncreased = canGASelectionBeIncreased;
-        return this;
-    }
-
     public SeatingChartConfig setSectionColor(Function3<Section, String, Map<String, ?>, String> sectionColor) {
         this.sectionColor = sectionColor;
         return this;
@@ -531,10 +523,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
         if (isObjectVisibleJavaScriptFunction != null) {
             callbacks.add("isObjectVisible: " + isObjectVisibleJavaScriptFunction);
-        }
-
-        if (canGASelectionBeIncreased != null) {
-            callbacks.add("canGASelectionBeIncreased: (gaArea, defaultValue, extraConfig, ticketType) => Native.x(JSON.stringify(object), defaultValue, extraConfig, ticketType)");
         }
 
         if (sectionColor != null) {
