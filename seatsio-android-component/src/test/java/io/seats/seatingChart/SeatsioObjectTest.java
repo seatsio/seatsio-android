@@ -45,6 +45,13 @@ public class SeatsioObjectTest {
     }
 
     @Test
+    public void deserializesDataPerEventOfAnArea() {
+        SeatsioObject object = objectWith("\"dataPerEvent\": {\"event1\": {\"status\": \"booked\", \"numBooked\": 5, \"holds\": {\"tokenHash1\": {\"NO_TICKET_TYPE\": 4}}}}");
+
+        assertThat(object.dataPerEvent.get("event1")).isEqualTo(Map.of("status", "booked", "numBooked", 5.0, "holds", Map.of("tokenHash1", Map.of("NO_TICKET_TYPE", 4.0))));
+    }
+
+    @Test
     public void deserializesEntranceAndZone() {
         SeatsioObject object = objectWith("\"entrance\": \"Gate 1\", \"zone\": \"Finish line\"");
 
