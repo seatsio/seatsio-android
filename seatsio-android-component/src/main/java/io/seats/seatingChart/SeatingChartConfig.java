@@ -623,7 +623,7 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
         }
 
         if (sectionColor != null) {
-            callbacks.add("sectionColor: (section, defaultColor, extraConfig) => Native.sectionColor(JSON.stringify(section), defaultColor, extraConfig)");
+            callbacks.add("sectionColor: (section, defaultColor, extraConfig) => Native.sectionColor(JSON.stringify(section), defaultColor, JSON.stringify(extraConfig))");
         }
 
         if (onPlacesPrompt != null) {
