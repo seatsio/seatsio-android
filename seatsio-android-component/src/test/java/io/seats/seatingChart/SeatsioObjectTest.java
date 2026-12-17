@@ -60,6 +60,13 @@ public class SeatsioObjectTest {
         assertThat(object.zone).isNull();
     }
 
+    @Test
+    public void deserializesSeasonStatusOverriddenQuantity() {
+        SeatsioObject object = objectWith("\"seasonStatusOverriddenQuantity\": 2");
+
+        assertThat(object.seasonStatusOverriddenQuantity).isEqualTo(2);
+    }
+
     private static SeatsioObject objectWith(String properties) {
         String json = "{\"id\": \"A-1\", \"label\": \"A-1\", \"objectType\": \"seat\", \"labels\": {\"own\": \"1\", \"parent\": \"A\"}, " + properties + "}";
         return SeatsioJavascriptInterface.GSON.fromJson(json, SeatsioObject.class);

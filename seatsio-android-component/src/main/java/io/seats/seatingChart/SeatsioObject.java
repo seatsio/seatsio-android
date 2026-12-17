@@ -42,6 +42,7 @@ public class SeatsioObject {
     public String floor;
     public String entrance;
     public String zone;
+    public Integer seasonStatusOverriddenQuantity;
 
     public Integer capacity;
     public Integer numBooked;
