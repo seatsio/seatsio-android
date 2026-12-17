@@ -44,6 +44,22 @@ public class SeatsioObjectTest {
         assertThat(object.dataPerEvent.get("event2")).isEqualTo(Map.of("status", "free"));
     }
 
+    @Test
+    public void deserializesEntranceAndZone() {
+        SeatsioObject object = objectWith("\"entrance\": \"Gate 1\", \"zone\": \"Finish line\"");
+
+        assertThat(object.entrance).isEqualTo("Gate 1");
+        assertThat(object.zone).isEqualTo("Finish line");
+    }
+
+    @Test
+    public void entranceAndZoneCanBeNull() {
+        SeatsioObject object = objectWith("\"entrance\": null, \"zone\": null");
+
+        assertThat(object.entrance).isNull();
+        assertThat(object.zone).isNull();
+    }
+
     private static SeatsioObject objectWith(String properties) {
         String json = "{\"id\": \"A-1\", \"label\": \"A-1\", \"objectType\": \"seat\", \"labels\": {\"own\": \"1\", \"parent\": \"A\"}, " + properties + "}";
         return SeatsioJavascriptInterface.GSON.fromJson(json, SeatsioObject.class);
