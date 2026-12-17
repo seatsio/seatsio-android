@@ -23,19 +23,6 @@ public class SeatingChartJavascriptInterface extends SeatsioJavascriptInterface<
     }
 
     @JavascriptInterface
-    public void onBestAvailableSelected(String objects, String nextToEachOther) {
-        config.onBestAvailableSelected.accept(
-                toSeatsObjects(objects),
-                GSON.fromJson(nextToEachOther, Boolean.class)
-        );
-    }
-
-    @JavascriptInterface
-    public void onBestAvailableSelectionFailed() {
-        config.onBestAvailableSelectionFailed.run();
-    }
-
-    @JavascriptInterface
     public void onHoldSucceeded(String objects, String ticketTypes) {
         config.onHoldSucceeded.accept(
                 GSON.fromJson(objects, OBJECT_LIST_TYPE),

@@ -64,9 +64,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public List<String> availableCategories;
 
     @Expose
-    public BestAvailable selectBestAvailable;
-
-    @Expose
     public Boolean alwaysShowSectionContents;
 
     @Expose
@@ -156,12 +153,10 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public String objectIconJavaScriptFunction;
     public Function3<Section, String, Map<String, ?>, String> sectionColor;
 
-    public BiConsumer<List<SeatsioObject>, Boolean> onBestAvailableSelected;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onHoldSucceeded;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onHoldFailed;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onReleaseHoldSucceeded;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onReleaseHoldFailed;
-    public Runnable onBestAvailableSelectionFailed;
     public Runnable onSelectionValid;
     public Consumer<List<SelectionValidatorType>> onSelectionInvalid;
     public Runnable onHoldCallsInProgress;
@@ -192,16 +187,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setNumberOfPlacesToSelect(Integer numberOfPlacesToSelect) {
         this.numberOfPlacesToSelect = numberOfPlacesToSelect;
-        return this;
-    }
-
-    public SeatingChartConfig setOnBestAvailableSelected(BiConsumer<List<SeatsioObject>, Boolean> onBestAvailableSelected) {
-        this.onBestAvailableSelected = onBestAvailableSelected;
-        return this;
-    }
-
-    public SeatingChartConfig setOnBestAvailableSelectionFailed(Runnable onBestAvailableSelectionFailed) {
-        this.onBestAvailableSelectionFailed = onBestAvailableSelectionFailed;
         return this;
     }
 
@@ -350,11 +335,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setAvailableCategories(String... availableCategories) {
         this.availableCategories = asList(availableCategories);
-        return this;
-    }
-
-    public SeatingChartConfig setSelectBestAvailable(BestAvailable selectBestAvailable) {
-        this.selectBestAvailable = selectBestAvailable;
         return this;
     }
 
@@ -537,14 +517,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     @Override
     protected List<String> callbacks() {
         List<String> callbacks = super.callbacks();
-
-        if (onBestAvailableSelected != null) {
-            callbacks.add("onBestAvailableSelected: (objects, nextToEachOther) => Native.onBestAvailableSelected(JSON.stringify(objects), nextToEachOther)");
-        }
-
-        if (onBestAvailableSelectionFailed != null) {
-            callbacks.add("onBestAvailableSelectionFailed: () => Native.onBestAvailableSelectionFailed()");
-        }
 
         if (onSessionInitialized != null) {
             callbacks.add("onSessionInitialized: (holdToken) => Native.onSessionInitialized(JSON.stringify(holdToken))");

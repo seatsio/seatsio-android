@@ -71,8 +71,6 @@ public class ShowSeatingChartActivity extends AppCompatActivity {
                         .setAllFeesIncluded(false)
                 )
                 .setCategoryFilter(new CategoryFilter().setEnabled(true))
-                .setOnBestAvailableSelected((objects, nextToEachOther) -> Log.i(LOG_PREFIX, "Best available selected " + nextToEachOther))
-                .setOnBestAvailableSelectionFailed(() -> Log.i(LOG_PREFIX, "Best available failed"))
                 .setOnSelectionValid(() -> Log.i(LOG_PREFIX, "Selection valid"))
                 .setOnSelectionInvalid((violations) -> Log.i(LOG_PREFIX, "Selection invalid " + violations))
                 .setOnHoldCallsInProgress(() -> Log.i(LOG_PREFIX, "Hold calls in progress"))
