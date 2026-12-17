@@ -50,6 +50,8 @@ public class SeatsioObject {
     public Integer numFree;
     public Integer numSelected;
     public Map<String, Integer> selectionPerTicketType;
+    public String areaType;
+    public Boolean labelShown;
 
     public Category sectionCategory;
     public Integer numberOfSelectableObjects;

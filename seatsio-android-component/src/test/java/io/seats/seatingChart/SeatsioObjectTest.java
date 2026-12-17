@@ -74,6 +74,14 @@ public class SeatsioObjectTest {
         assertThat(object.viewFromSeatUrl).isEqualTo("https://example.com/view.jpg");
     }
 
+    @Test
+    public void deserializesAreaTypeAndLabelShown() {
+        SeatsioObject object = objectWith("\"areaType\": \"variableOccupancy\", \"labelShown\": false");
+
+        assertThat(object.areaType).isEqualTo("variableOccupancy");
+        assertThat(object.labelShown).isFalse();
+    }
+
     private static SeatsioObject objectWith(String properties) {
         String json = "{\"id\": \"A-1\", \"label\": \"A-1\", \"objectType\": \"seat\", \"labels\": {\"own\": \"1\", \"parent\": \"A\"}, " + properties + "}";
         return SeatsioJavascriptInterface.GSON.fromJson(json, SeatsioObject.class);
