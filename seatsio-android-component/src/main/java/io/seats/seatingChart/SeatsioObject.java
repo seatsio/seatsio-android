@@ -8,7 +8,6 @@ public class SeatsioObject {
     public String id;
     public Category category;
     public Channel channel;
-    public Point center;
     public String label;
     public Labels labels;
     public Price pricing;
