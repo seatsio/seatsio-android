@@ -24,4 +24,18 @@ public class SeatsioObjectTest {
 
         assertThat(object.wheelchairSpaceType).isNull();
     }
+
+    @Test
+    public void deserializesPriceModifier() {
+        SeatsioObject object = objectWith("\"priceModifier\": {\"key\": \"aisle\", \"name\": \"Aisle\", \"color\": \"#00AAFF\"}");
+
+        assertThat(object.priceModifier.key).isEqualTo("aisle");
+        assertThat(object.priceModifier.name).isEqualTo("Aisle");
+        assertThat(object.priceModifier.color).isEqualTo("#00AAFF");
+    }
+
+    private static SeatsioObject objectWith(String properties) {
+        String json = "{\"id\": \"A-1\", \"label\": \"A-1\", \"objectType\": \"seat\", \"labels\": {\"own\": \"1\", \"parent\": \"A\"}, " + properties + "}";
+        return SeatsioJavascriptInterface.GSON.fromJson(json, SeatsioObject.class);
+    }
 }

@@ -12,6 +12,7 @@ public class SeatsioObject {
     public String label;
     public Labels labels;
     public Price pricing;
+    public PriceModifier priceModifier;
     public String status;
     public Boolean forSale;
     public Boolean selectable;
