@@ -53,6 +53,8 @@ public class SeatsioObject {
     public String areaType;
     public Boolean labelShown;
 
+    public String tableType;
+
     public Category sectionCategory;
     public Integer numberOfSelectableObjects;
     public Integer numberOfSelectedObjects;

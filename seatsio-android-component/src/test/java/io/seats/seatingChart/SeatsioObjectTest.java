@@ -82,6 +82,13 @@ public class SeatsioObjectTest {
         assertThat(object.labelShown).isFalse();
     }
 
+    @Test
+    public void deserializesTableType() {
+        SeatsioObject object = objectWith("\"tableType\": \"bookByTable\"");
+
+        assertThat(object.tableType).isEqualTo("bookByTable");
+    }
+
     private static SeatsioObject objectWith(String properties) {
         String json = "{\"id\": \"A-1\", \"label\": \"A-1\", \"objectType\": \"seat\", \"labels\": {\"own\": \"1\", \"parent\": \"A\"}, " + properties + "}";
         return SeatsioJavascriptInterface.GSON.fromJson(json, SeatsioObject.class);
