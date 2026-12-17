@@ -31,6 +31,7 @@ public class SeatsioObject {
     public Boolean limitedLegroom;
     public Boolean aisleSeat;
     public WheelchairSpaceType wheelchairSpaceType;
+    public String viewFromSeatUrl;
     public Boolean disabledBySocialDistancingRules;
     public String selectedTicketType;
     public String objectType;

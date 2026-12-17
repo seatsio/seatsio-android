@@ -67,6 +67,13 @@ public class SeatsioObjectTest {
         assertThat(object.seasonStatusOverriddenQuantity).isEqualTo(2);
     }
 
+    @Test
+    public void deserializesViewFromSeatUrl() {
+        SeatsioObject object = objectWith("\"viewFromSeatUrl\": \"https://example.com/view.jpg\"");
+
+        assertThat(object.viewFromSeatUrl).isEqualTo("https://example.com/view.jpg");
+    }
+
     private static SeatsioObject objectWith(String properties) {
         String json = "{\"id\": \"A-1\", \"label\": \"A-1\", \"objectType\": \"seat\", \"labels\": {\"own\": \"1\", \"parent\": \"A\"}, " + properties + "}";
         return SeatsioJavascriptInterface.GSON.fromJson(json, SeatsioObject.class);
