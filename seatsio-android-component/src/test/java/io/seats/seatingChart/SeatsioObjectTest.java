@@ -5,6 +5,8 @@ import static io.seats.utils.TestUtils.resource;
 
 import org.junit.Test;
 
+import java.util.Map;
+
 import io.seats.SeatsioJavascriptInterface;
 
 public class SeatsioObjectTest {
@@ -32,6 +34,14 @@ public class SeatsioObjectTest {
         assertThat(object.priceModifier.key).isEqualTo("aisle");
         assertThat(object.priceModifier.name).isEqualTo("Aisle");
         assertThat(object.priceModifier.color).isEqualTo("#00AAFF");
+    }
+
+    @Test
+    public void deserializesDataPerEvent() {
+        SeatsioObject object = objectWith("\"dataPerEvent\": {\"event1\": {\"status\": \"booked\", \"extraData\": {\"userId\": \"123\"}}, \"event2\": {\"status\": \"free\"}}");
+
+        assertThat(object.dataPerEvent.get("event1")).isEqualTo(Map.of("status", "booked", "extraData", Map.of("userId", "123")));
+        assertThat(object.dataPerEvent.get("event2")).isEqualTo(Map.of("status", "free"));
     }
 
     private static SeatsioObject objectWith(String properties) {

@@ -35,6 +35,7 @@ public class SeatsioObject {
     public String selectedTicketType;
     public String objectType;
     public Map<String, Object> extraData;
+    public Map<String, Object> dataPerEvent;
     public SeatParent parent;
     public String displayObjectType;
     public String resaleListingId;
