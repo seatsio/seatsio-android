@@ -30,7 +30,6 @@ public class SeatsioObject {
     public Boolean limitedLegroom;
     public Boolean aisleSeat;
     public WheelchairSpaceType wheelchairSpaceType;
-    public Boolean disabledBySocialDistancingRules;
     public String selectedTicketType;
     public String objectType;
     public Map<String, Object> extraData;
