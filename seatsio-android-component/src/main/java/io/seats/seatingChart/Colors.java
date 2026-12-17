@@ -8,9 +8,6 @@ public class Colors {
     public String colorSelected;
 
     @Expose
-    public String cursorTooltipBackgroundColor;
-
-    @Expose
     public String colorTitle;
 
     @Expose
@@ -24,11 +21,6 @@ public class Colors {
 
     public Colors setColorSelected(String colorSelected) {
         this.colorSelected = colorSelected;
-        return this;
-    }
-
-    public Colors setCursorTooltipBackgroundColor(String cursorTooltipBackgroundColor) {
-        this.cursorTooltipBackgroundColor = cursorTooltipBackgroundColor;
         return this;
     }
 
