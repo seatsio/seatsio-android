@@ -101,5 +101,4 @@ public class SeatsioJavascriptInterface<U extends SeatsioWebView<?>, T extends C
     protected SeatsioObject toSeatsObject(String object) {
         return GSON.fromJson(object, SeatsioObject.class);
     }
-
 }

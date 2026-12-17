@@ -35,5 +35,4 @@ public class Category {
         this.accessible = accessible;
         return this;
     }
-
 }

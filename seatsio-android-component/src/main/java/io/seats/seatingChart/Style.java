@@ -27,5 +27,4 @@ public class Style {
         this.buttonShape = buttonShape;
         return this;
     }
-
 }
