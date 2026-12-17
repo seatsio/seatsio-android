@@ -76,10 +76,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public Boolean showActiveSectionTooltip;
 
     @Expose
-    @SerializedName("showViewFromYourSeatOnMobile")
-    public Boolean showViewFromYourSeat;
-
-    @Expose
     public List<SelectionValidator> selectionValidators;
 
     @Expose
@@ -331,11 +327,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setShowActiveSectionTooltip(boolean showActiveSectionTooltip) {
         this.showActiveSectionTooltip = showActiveSectionTooltip;
-        return this;
-    }
-
-    public SeatingChartConfig setShowViewFromYourSeat(boolean showViewFromYourSeat) {
-        this.showViewFromYourSeat = showViewFromYourSeat;
         return this;
     }
 

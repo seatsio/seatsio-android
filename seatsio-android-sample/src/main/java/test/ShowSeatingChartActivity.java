@@ -88,7 +88,6 @@ public class ShowSeatingChartActivity extends AppCompatActivity {
                 .setShowSeatLabels(true)
                 .setMultiSelectEnabled(true)
                 .setShowActiveSectionTooltip(false)
-                .setShowViewFromYourSeat(false)
                 .setSectionColor((section, defaultValue, extraConfig) -> defaultValue)
                 .setSelectionValidators(noOrphanSeats(), consecutiveSeats())
                 .setHoldOnSelectForGAs(true)
