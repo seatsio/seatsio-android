@@ -46,9 +46,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public ObjectTooltip objectTooltip;
 
     @Expose
-    public String priceLevelsTooltipMessage;
-
-    @Expose
     public Object maxSelectedObjects;
 
     @Expose
@@ -56,9 +53,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     @Expose
     public List<String> availableCategories;
-
-    @Expose
-    public Boolean alwaysShowSectionContents;
 
     @Expose
     public SeatingChartShowSectionContents showSectionContents;
@@ -94,9 +88,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     @Expose
     public String loading;
-
-    @Expose
-    public List<TicketListing> ticketListings;
 
     @Expose
     public String chart;
@@ -281,11 +272,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
         return this;
     }
 
-    public SeatingChartConfig withPriceLevelsTooltipMessage(String priceLevelsTooltipMessage) {
-        this.priceLevelsTooltipMessage = priceLevelsTooltipMessage;
-        return this;
-    }
-
     public SeatingChartConfig setMaxSelectedObjects(int maxSelectedObjects) {
         this.maxSelectedObjects = maxSelectedObjects;
         return this;
@@ -313,12 +299,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setAvailableCategories(String... availableCategories) {
         this.availableCategories = asList(availableCategories);
-        return this;
-    }
-
-    @Deprecated
-    public SeatingChartConfig setAlwaysShowSectionContents(boolean alwaysShowSectionContents) {
-        this.alwaysShowSectionContents = alwaysShowSectionContents;
         return this;
     }
 
@@ -374,11 +354,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setLoading(String loading) {
         this.loading = loading;
-        return this;
-    }
-
-    public SeatingChartConfig setTicketListings(TicketListing... ticketListings) {
-        this.ticketListings = asList(ticketListings);
         return this;
     }
 
