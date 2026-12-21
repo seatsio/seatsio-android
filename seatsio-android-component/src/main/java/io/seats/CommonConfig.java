@@ -21,7 +21,6 @@ import io.seats.seatingChart.PricingForCategory;
 import io.seats.seatingChart.PricingForChart;
 import io.seats.seatingChart.SeatsioObject;
 import io.seats.seatingChart.Style;
-import io.seats.seatingChart.StylePreset;
 import io.seats.seatingChart.TicketType;
 
 public class CommonConfig<T extends CommonConfig<?, ?>, U extends SeatsioWebView<?>> {
@@ -49,9 +48,6 @@ public class CommonConfig<T extends CommonConfig<?, ?>, U extends SeatsioWebView
 
     @Expose
     public Colors colors;
-
-    @Expose
-    public StylePreset stylePreset;
 
     @Expose
     public Style style;
@@ -116,11 +112,6 @@ public class CommonConfig<T extends CommonConfig<?, ?>, U extends SeatsioWebView
 
     public T setColors(Colors colors) {
         this.colors = colors;
-        return (T) this;
-    }
-
-    public T setStylePreset(StylePreset stylePreset) {
-        this.stylePreset = stylePreset;
         return (T) this;
     }
 
