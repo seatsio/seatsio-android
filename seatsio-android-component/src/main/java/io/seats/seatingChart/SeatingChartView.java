@@ -47,10 +47,6 @@ public class SeatingChartView extends SeatsioWebView<SeatingChartView> {
         caller.call("chart.holdToken", callback);
     }
 
-    public void selectBestAvailable(BestAvailable bestAvailable) {
-        caller.call("chart.selectBestAvailable(" + new Gson().toJson(bestAvailable) + ")");
-    }
-
     public void holdBestAvailable(BestAvailableForHolding bestAvailableForHolding, Consumer<BestAvailableHeldResult> callback, Runnable errorCallback) {
         caller.callAsync(
                 "chart.holdBestAvailable(" + new Gson().toJson(bestAvailableForHolding) + ")",

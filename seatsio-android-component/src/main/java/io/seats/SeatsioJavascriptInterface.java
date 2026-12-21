@@ -101,11 +101,4 @@ public class SeatsioJavascriptInterface<U extends SeatsioWebView<?>, T extends C
     protected SeatsioObject toSeatsObject(String object) {
         return GSON.fromJson(object, SeatsioObject.class);
     }
-
-    protected List<SeatsioObject> toSeatsObjects(String objects) {
-        Type listType = new TypeToken<List<SeatsioObject>>() {
-        }.getType();
-
-        return GSON.fromJson(objects, listType);
-    }
 }

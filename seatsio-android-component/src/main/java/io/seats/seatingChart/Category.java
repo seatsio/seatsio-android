@@ -16,9 +16,6 @@ public class Category {
     @Expose
     public Boolean accessible;
 
-    @Expose
-    public SeatShape seatShape;
-
     public Category setKey(String key) {
         this.key = key;
         return this;
@@ -36,11 +33,6 @@ public class Category {
 
     public Category setAccessible(Boolean accessible) {
         this.accessible = accessible;
-        return this;
-    }
-
-    public Category setSeatShape(SeatShape seatShape) {
-        this.seatShape = seatShape;
         return this;
     }
 }

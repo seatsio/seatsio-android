@@ -17,7 +17,6 @@ import java.util.function.Consumer;
 
 import io.seats.CommonConfig;
 import io.seats.utils.Function3;
-import io.seats.utils.Function4;
 
 public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, SeatingChartView> {
 
@@ -46,15 +45,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public ObjectTooltip objectTooltip;
 
     @Expose
-    public ThemePreset themePreset;
-
-    @Expose
-    public ThemeColors themeColors;
-
-    @Expose
-    public String priceLevelsTooltipMessage;
-
-    @Expose
     public Object maxSelectedObjects;
 
     @Expose
@@ -62,12 +52,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     @Expose
     public List<String> availableCategories;
-
-    @Expose
-    public BestAvailable selectBestAvailable;
-
-    @Expose
-    public Boolean alwaysShowSectionContents;
 
     @Expose
     public SeatingChartShowSectionContents showSectionContents;
@@ -92,26 +76,13 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     public Boolean showActiveSectionTooltip;
 
     @Expose
-    @SerializedName("showViewFromYourSeatOnMobile")
-    public Boolean showViewFromYourSeat;
-
-    @Expose
     public List<SelectionValidator> selectionValidators;
-
-    @Expose
-    public List<Category> categories;
-
-    @Expose
-    public Map<String, String> objectCategories;
 
     @Expose
     public SeatingChartMode mode;
 
     @Expose
     public String loading;
-
-    @Expose
-    public List<TicketListing> ticketListings;
 
     @Expose
     public String chart;
@@ -149,19 +120,15 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     @Expose
     public ObjectPopover objectPopover;
 
-    public Function4<SeatsioObject, Boolean, Map<String, ?>, TicketTypePricing, Boolean> canGASelectionBeIncreased;
-
     public String isObjectVisibleJavaScriptFunction;
     public String objectLabelJavaScriptFunction;
     public String objectIconJavaScriptFunction;
     public Function3<Section, String, Map<String, ?>, String> sectionColor;
 
-    public BiConsumer<List<SeatsioObject>, Boolean> onBestAvailableSelected;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onHoldSucceeded;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onHoldFailed;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onReleaseHoldSucceeded;
     public BiConsumer<List<SeatsioObject>, List<TicketType>> onReleaseHoldFailed;
-    public Runnable onBestAvailableSelectionFailed;
     public Runnable onSelectionValid;
     public Consumer<List<SelectionValidatorType>> onSelectionInvalid;
     public Runnable onHoldCallsInProgress;
@@ -192,16 +159,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setNumberOfPlacesToSelect(Integer numberOfPlacesToSelect) {
         this.numberOfPlacesToSelect = numberOfPlacesToSelect;
-        return this;
-    }
-
-    public SeatingChartConfig setOnBestAvailableSelected(BiConsumer<List<SeatsioObject>, Boolean> onBestAvailableSelected) {
-        this.onBestAvailableSelected = onBestAvailableSelected;
-        return this;
-    }
-
-    public SeatingChartConfig setOnBestAvailableSelectionFailed(Runnable onBestAvailableSelectionFailed) {
-        this.onBestAvailableSelectionFailed = onBestAvailableSelectionFailed;
         return this;
     }
 
@@ -308,21 +265,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
         return this;
     }
 
-    public SeatingChartConfig setThemePreset(ThemePreset themePreset) {
-        this.themePreset = themePreset;
-        return this;
-    }
-
-    public SeatingChartConfig setThemeColors(ThemeColors themeColors) {
-        this.themeColors = themeColors;
-        return this;
-    }
-
-    public SeatingChartConfig withPriceLevelsTooltipMessage(String priceLevelsTooltipMessage) {
-        this.priceLevelsTooltipMessage = priceLevelsTooltipMessage;
-        return this;
-    }
-
     public SeatingChartConfig setMaxSelectedObjects(int maxSelectedObjects) {
         this.maxSelectedObjects = maxSelectedObjects;
         return this;
@@ -350,17 +292,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setAvailableCategories(String... availableCategories) {
         this.availableCategories = asList(availableCategories);
-        return this;
-    }
-
-    public SeatingChartConfig setSelectBestAvailable(BestAvailable selectBestAvailable) {
-        this.selectBestAvailable = selectBestAvailable;
-        return this;
-    }
-
-    @Deprecated
-    public SeatingChartConfig setAlwaysShowSectionContents(boolean alwaysShowSectionContents) {
-        this.alwaysShowSectionContents = alwaysShowSectionContents;
         return this;
     }
 
@@ -399,23 +330,8 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
         return this;
     }
 
-    public SeatingChartConfig setShowViewFromYourSeat(boolean showViewFromYourSeat) {
-        this.showViewFromYourSeat = showViewFromYourSeat;
-        return this;
-    }
-
     public SeatingChartConfig setSelectionValidators(SelectionValidator... selectionValidators) {
         this.selectionValidators = asList(selectionValidators);
-        return this;
-    }
-
-    public SeatingChartConfig setCategories(Category... categories) {
-        this.categories = asList(categories);
-        return this;
-    }
-
-    public SeatingChartConfig setObjectCategories(Map<String, String> objectCategories) {
-        this.objectCategories = objectCategories;
         return this;
     }
 
@@ -426,11 +342,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setLoading(String loading) {
         this.loading = loading;
-        return this;
-    }
-
-    public SeatingChartConfig setTicketListings(TicketListing... ticketListings) {
-        this.ticketListings = asList(ticketListings);
         return this;
     }
 
@@ -466,11 +377,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
 
     public SeatingChartConfig setIsObjectVisibleJavaScriptFunction(String isObjectVisibleJavaScriptFunction) {
         this.isObjectVisibleJavaScriptFunction = isObjectVisibleJavaScriptFunction;
-        return this;
-    }
-
-    public SeatingChartConfig setCanGASelectionBeIncreased(Function4<SeatsioObject, Boolean, Map<String, ?>, TicketTypePricing, Boolean> canGASelectionBeIncreased) {
-        this.canGASelectionBeIncreased = canGASelectionBeIncreased;
         return this;
     }
 
@@ -537,14 +443,6 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
     @Override
     protected List<String> callbacks() {
         List<String> callbacks = super.callbacks();
-
-        if (onBestAvailableSelected != null) {
-            callbacks.add("onBestAvailableSelected: (objects, nextToEachOther) => Native.onBestAvailableSelected(JSON.stringify(objects), nextToEachOther)");
-        }
-
-        if (onBestAvailableSelectionFailed != null) {
-            callbacks.add("onBestAvailableSelectionFailed: () => Native.onBestAvailableSelectionFailed()");
-        }
 
         if (onSessionInitialized != null) {
             callbacks.add("onSessionInitialized: (holdToken) => Native.onSessionInitialized(JSON.stringify(holdToken))");
@@ -618,12 +516,8 @@ public class SeatingChartConfig extends CommonConfig<SeatingChartConfig, Seating
             callbacks.add("isObjectVisible: " + isObjectVisibleJavaScriptFunction);
         }
 
-        if (canGASelectionBeIncreased != null) {
-            callbacks.add("canGASelectionBeIncreased: (gaArea, defaultValue, extraConfig, ticketType) => Native.x(JSON.stringify(object), defaultValue, extraConfig, ticketType)");
-        }
-
         if (sectionColor != null) {
-            callbacks.add("sectionColor: (section, defaultColor, extraConfig) => Native.sectionColor(JSON.stringify(section), defaultColor, extraConfig)");
+            callbacks.add("sectionColor: (section, defaultColor, extraConfig) => Native.sectionColor(JSON.stringify(section), defaultColor, JSON.stringify(extraConfig))");
         }
 
         if (onPlacesPrompt != null) {

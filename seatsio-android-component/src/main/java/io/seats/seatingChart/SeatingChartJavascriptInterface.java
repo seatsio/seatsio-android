@@ -23,19 +23,6 @@ public class SeatingChartJavascriptInterface extends SeatsioJavascriptInterface<
     }
 
     @JavascriptInterface
-    public void onBestAvailableSelected(String objects, String nextToEachOther) {
-        config.onBestAvailableSelected.accept(
-                toSeatsObjects(objects),
-                GSON.fromJson(nextToEachOther, Boolean.class)
-        );
-    }
-
-    @JavascriptInterface
-    public void onBestAvailableSelectionFailed() {
-        config.onBestAvailableSelectionFailed.run();
-    }
-
-    @JavascriptInterface
     public void onHoldSucceeded(String objects, String ticketTypes) {
         config.onHoldSucceeded.accept(
                 GSON.fromJson(objects, OBJECT_LIST_TYPE),
@@ -133,12 +120,6 @@ public class SeatingChartJavascriptInterface extends SeatsioJavascriptInterface<
     @JavascriptInterface
     public String sectionColor(String section, String defaultColor, String extraConfig) {
         return config.sectionColor.apply(GSON.fromJson(section, Section.class), defaultColor, GSON.fromJson(extraConfig, Map.class));
-    }
-
-    /** @noinspection unchecked*/
-    @JavascriptInterface
-    public Boolean canGASelectionBeIncreased(String object, boolean defaultValue, String extraConfig, String ticketType) {
-        return config.canGASelectionBeIncreased.apply(toSeatsObject(object), defaultValue, GSON.fromJson(extraConfig, Map.class), GSON.fromJson(ticketType, TicketTypePricing.class));
     }
 
     @JavascriptInterface
